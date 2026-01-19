@@ -94,7 +94,7 @@ namespace TestApp.ToDoList.Tracker
             repository.RemoveTagFromItem(itemId, tagId);
         }
 
-        public IEnumerable<ToDoItem> QueryItems(bool? isCompleted, string q, string tag, int page,int pageSize)
+        public IEnumerable<ToDoItem> QueryItems(bool? isCompleted, string q, string tag, string sortBy, string sortDir)
         {
             var items = repository.GetAllItems();
             IEnumerable<ToDoItem> query = items;
@@ -107,6 +107,24 @@ namespace TestApp.ToDoList.Tracker
                 query = query.Where(i =>
                     (i.Tags ?? new List<Tag>()).Any(t =>
                         string.Equals(t.Name, tag, StringComparison.OrdinalIgnoreCase)));
+
+            var dir = string.Equals(sortDir, "desc", StringComparison.OrdinalIgnoreCase) ? "desc" : "asc";
+            switch ((sortBy ?? "title").ToLowerInvariant())
+            {
+                case "createdat":
+                    query = dir == "asc" ? query.OrderBy(i => i.CreatedAt) : query.OrderByDescending(i => i.CreatedAt);
+                    break;
+                case "completedat":
+                    query = dir == "asc" ? query.OrderBy(i => i.CompletedAt) : query.OrderByDescending(i => i.CompletedAt);
+                    break;
+                case "iscompleted":
+                    query = dir == "asc" ? query.OrderBy(i => i.IsCompleted) : query.OrderByDescending(i => i.IsCompleted);
+                    break;
+                case "title":
+                default:
+                    query = dir == "asc" ? query.OrderBy(i => i.Title) : query.OrderByDescending(i => i.Title);
+                    break;
+            }
 
             return query.ToList();
         }

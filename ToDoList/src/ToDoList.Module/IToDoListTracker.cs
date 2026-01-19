@@ -41,6 +41,6 @@ namespace TestApp.ToDoList.Module
         Tag AddTagToItem(int itemId, string tagName);
         void RemoveTagFromItem(int itemId, int tagId);
 
-        IEnumerable<ToDoItem> QueryItems(bool? isCompleted, string q, string tag,int page,int pageSize);
+        IEnumerable<ToDoItem> QueryItems(bool? isCompleted, string q, string tag, string sortBy, string sortDir);
     }
 }

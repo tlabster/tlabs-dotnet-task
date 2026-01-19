@@ -21,7 +21,7 @@ namespace TestApp.Server.Controllers
     [HttpGet()]
     public PagedResult<ToDoItem> GetTasksPaged([FromQuery] bool? isCompleted, [FromQuery] string q, [FromQuery] string tag, [FromQuery] string sortBy, [FromQuery] string sortDir, [FromQuery] int page = 1, [FromQuery] int pageSize = 10)
     {
-      var tasks = toDoListTracker.QueryItems(isCompleted, q,tag,page,pageSize).ToList();
+      var tasks = toDoListTracker.QueryItems(isCompleted, q, tag, sortBy, sortDir).ToList();
       if (page < 1) page = 1;
       if (pageSize < 1) pageSize = 10;
       var total = tasks.Count;
