@@ -1,4 +1,4 @@
-﻿namespace TestApp.Server
+namespace TestApp.Server
 {
   public class Program
   {
@@ -12,7 +12,7 @@
         .ConfigureWebHostDefaults(builder =>
         {
           builder.UseStartup<Startup>();
-          builder.UseUrls("http://*:5000");
+          builder.UseUrls("http://*:5001");
         });
 
     public static void AddAppConfiguration(

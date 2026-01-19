@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using TestApp.ToDoList.Entity;
 
 namespace TestApp.ToDoList.Store
@@ -18,6 +18,10 @@ namespace TestApp.ToDoList.Store
     /// DB Set for To-Do Items
     /// </summary>
     public DbSet<ToDoItem> ToDoItems { get; set; }
+    /// <summary>
+    /// DB Set for Tags Items
+    /// </summary>
+    public DbSet<Tag> Tags { get; set; }
 
     /// <inheritdoc/>
     protected override void OnModelCreating(ModelBuilder modelBuilder)

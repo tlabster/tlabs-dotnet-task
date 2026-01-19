@@ -22,9 +22,11 @@ namespace TestApp.Server
       // Add controllers
       services.AddControllers();
 
+      services.AddMemoryCache();
+
       // Configure app services
       services.AddScoped<IToDoListTracker, ToDoListTracker>();
-      services.AddSingleton<IToDoItemsRepository, ToDoItemsRepository>();
+      services.AddScoped<IToDoItemsRepository, ToDoItemsRepository>();
       services.AddScoped<ToDoListEntityModel>();
 
       services.AddCors(options =>
@@ -32,7 +34,8 @@ namespace TestApp.Server
         options.AddDefaultPolicy(policy =>
         {
           policy.AllowAnyOrigin()
-            .AllowAnyHeader();
+            .AllowAnyHeader()
+            .AllowAnyMethod();
         });
       });
 
@@ -45,6 +48,8 @@ namespace TestApp.Server
       // Enable Swagger in all environments
       app.UseSwagger();
       app.UseSwaggerUI();
+
+      app.UseMiddleware<TestApp.Server.Middleware.ErrorHandlingMiddleware>();
 
       var appLifetime = svcProv.GetRequiredService<IHostApplicationLifetime>();
       appLifetime.ApplicationStarted.Register(onApplicationStarted);
